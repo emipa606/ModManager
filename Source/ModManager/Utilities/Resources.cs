@@ -10,9 +10,9 @@ namespace ModManager;
 [StaticConstructorOnStartup]
 public class Resources
 {
-    public static Color SlightlyDarkBackground;
+    public static readonly Color SlightlyDarkBackground;
 
-    public static Texture2D Close;
+    public static readonly Texture2D Close;
 
     public static readonly Texture2D EyeOpen;
 
@@ -30,7 +30,7 @@ public class Resources
 
     public static readonly Texture2D Warning;
 
-    public static Texture2D Question;
+    public static readonly Texture2D Question;
 
     public static readonly Texture2D Palette;
 
@@ -38,7 +38,7 @@ public class Resources
 
     public static readonly Texture2D Status_Cross;
 
-    public static Texture2D Status_Down;
+    public static readonly Texture2D Status_Down;
 
     public static readonly Texture2D Status_Up;
 

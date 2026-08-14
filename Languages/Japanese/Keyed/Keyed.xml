@@ -184,4 +184,6 @@
   <Fluffy.ModManager.CachingModsMessage>modlistがロードされます。</Fluffy.ModManager.CachingModsMessage>
   <Fluffy.ModManager.Undo>元に戻す</Fluffy.ModManager.Undo>
   <Fluffy.ModManager.Redo>やり直し</Fluffy.ModManager.Redo>
+  <Fluffy.ModManager.AvailableModsCount>利用可能 ({0})</Fluffy.ModManager.AvailableModsCount>
+  <Fluffy.ModManager.ActiveModsCount>有効 ({0})</Fluffy.ModManager.ActiveModsCount>
 </LanguageData>

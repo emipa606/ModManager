@@ -1,5 +1,5 @@
-﻿using System;
-using UnityEngine;
+﻿using UnityEngine;
+using Verse;
 
 namespace FluffyUIReduced;
 
@@ -22,7 +22,8 @@ public class Grid
             first is Direction.Left or Direction.Right &&
             second is Direction.Left or Direction.Right)
         {
-            throw new Exception("first and second direction can no both be horizontal/vertical");
+            Log.Warning("first and second direction can no both be horizontal/vertical");
+            return;
         }
 
         this.rect = rect;
@@ -79,8 +80,6 @@ public class Grid
 
     public Grid Column(int i = 1)
     {
-        //if ( cols > this.cols )
-        //    throw new ArgumentOutOfRangeException( nameof(cols));
         return Column((float)i / cols);
     }
 

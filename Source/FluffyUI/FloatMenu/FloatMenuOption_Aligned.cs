@@ -14,8 +14,6 @@ public class FloatMenuOption_Aligned : FloatMenuOption
 {
     private const float HorizontalMargin = 6f;
     private const float HoverLabelShift = 4f;
-    private const float VerticalMargin = 4f;
-
     private static readonly Color BGActive = new ColorInt(21, 25, 29).ToColor;
     private static readonly Color BGDisabled = new ColorInt(40, 40, 40).ToColor;
     private static readonly Color BGHover = new ColorInt(29, 45, 50).ToColor;
@@ -46,14 +44,14 @@ public class FloatMenuOption_Aligned : FloatMenuOption
         this.extraPartAlignment = extraPartAlignment;
     }
 
-    public override bool DoGUI(Rect canvas, bool colonistOrdering, Verse.FloatMenu floatMenu)
+    public override bool DoGUI(Rect rect, bool colonistOrdering, Verse.FloatMenu floatMenu)
     {
-        var optionRect = canvas;
+        var optionRect = rect;
         optionRect.height -= 1f;
         var hovered = !Disabled && Mouse.IsOver(optionRect);
 
         // create label rect
-        var labelRect = canvas;
+        var labelRect = rect;
         labelRect.xMin += HorizontalMargin;
         labelRect.xMax -= HorizontalMargin;
         if (!hovered)
@@ -67,8 +65,8 @@ public class FloatMenuOption_Aligned : FloatMenuOption
         if (doExtraPart)
         {
             extraPartRect = new Rect(
-                canvas.xMin,
-                canvas.yMin,
+                rect.xMin,
+                rect.yMin,
                 extraPartWidth,
                 ExtraPartHeight);
             if (extraPartAlignment == Direction.Left)
@@ -78,7 +76,7 @@ public class FloatMenuOption_Aligned : FloatMenuOption
             }
             else
             {
-                extraPartRect.x = canvas.xMax - extraPartWidth - HorizontalMargin;
+                extraPartRect.x = rect.xMax - extraPartWidth - HorizontalMargin;
             }
         }
 
@@ -95,7 +93,7 @@ public class FloatMenuOption_Aligned : FloatMenuOption
 
         if (!tutorTag.NullOrEmpty())
         {
-            UIHighlighter.HighlightOpportunity(canvas, tutorTag);
+            UIHighlighter.HighlightOpportunity(rect, tutorTag);
         }
 
         // background

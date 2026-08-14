@@ -190,4 +190,6 @@
   <!-- End replacement strings -->
   <Fluffy.ModManager.Undo>Rückgängig</Fluffy.ModManager.Undo>
   <Fluffy.ModManager.Redo>Wiederholen</Fluffy.ModManager.Redo>
+  <Fluffy.ModManager.AvailableModsCount>Verfügbar ({0})</Fluffy.ModManager.AvailableModsCount>
+  <Fluffy.ModManager.ActiveModsCount>Aktiv ({0})</Fluffy.ModManager.ActiveModsCount>
 </LanguageData>

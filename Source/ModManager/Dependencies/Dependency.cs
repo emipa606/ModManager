@@ -1,6 +1,7 @@
 // Dependency.cs
 // Copyright Karel Kroeze, 2020-2020
 
+using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using System.Xml;
@@ -15,7 +16,7 @@ public abstract class Dependency : ModDependency
     private const string InvalidPackageId = "invalid.package.id";
 
     private static readonly Regex packageIdFormatRegex =
-        new(@"(?=.{1,60}$)^(?:[a-z0-9]+\.)+[a-z0-9]+$", RegexOptions.IgnoreCase);
+        new(@"(?=.{1,60}$)^(?:[a-z0-9]+\.)+[a-z0-9]+$", RegexOptions.IgnoreCase, new TimeSpan(0, 0, 10));
 
     protected ModMetaData _target;
     protected bool _targetResolved;

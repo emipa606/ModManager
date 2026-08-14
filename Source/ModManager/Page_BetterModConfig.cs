@@ -93,23 +93,23 @@ public class Page_BetterModConfig : Page_ModsConfig
             if (!value.Active)
             {
                 _focusArea = FocusArea.Available;
-                if (!FilteredAvailableButtons.Contains(value))
+                if (!GetFilteredAvailableButtons().Contains(value))
                 {
                     _availableFilter = null;
                 }
 
-                _focusElement = FilteredAvailableButtons.FirstIndexOf(mod => mod == value);
+                _focusElement = GetFilteredAvailableButtons().FirstIndexOf(mod => mod == value);
                 EnsureVisible(ref _availableScrollPosition, _focusElement);
             }
             else
             {
                 _focusArea = FocusArea.Active;
-                if (!FilteredActiveButtons.Contains(value))
+                if (!GetFilteredActiveButtons().Contains(value))
                 {
                     _activeFilter = null;
                 }
 
-                _focusElement = FilteredActiveButtons.FirstIndexOf(mod => mod == value);
+                _focusElement = GetFilteredActiveButtons().FirstIndexOf(mod => mod == value);
                 EnsureVisible(ref _activeScrollPosition, _focusElement);
             }
         }
@@ -119,25 +119,25 @@ public class Page_BetterModConfig : Page_ModsConfig
         _focusArea == FocusArea.Active && ModButtonManager.ActiveButtons.Contains(Selected) ||
         _focusArea == FocusArea.Available && ModButtonManager.AvailableButtons.Contains(Selected);
 
-    private List<ModButton> FilteredAvailableButtons
+    private List<ModButton> GetFilteredAvailableButtons()
     {
-        get
+        if (FilterAvailable)
         {
-            if (FilterAvailable)
-            {
-                return ModButtonManager.AvailableButtons
-                    .Where(b => b.MatchesFilter(_availableFilter) > 0)
-                    .OrderBy(b => b.MatchesFilter(_availableFilter))
-                    .ToList();
-            }
-
-            return ModButtonManager.AvailableButtons;
+            return ModButtonManager.AvailableButtons
+                .Where(b => b.MatchesFilter(_availableFilter) > 0)
+                .OrderBy(b => b.MatchesFilter(_availableFilter))
+                .ToList();
         }
+
+        return ModButtonManager.AvailableButtons;
     }
 
-    private List<ModButton> FilteredActiveButtons => ModButtonManager.ActiveButtons
-        .Where(b => !FilterActive || b.MatchesFilter(_activeFilter) > 0)
-        .ToList();
+    private List<ModButton> GetFilteredActiveButtons()
+    {
+        return ModButtonManager.ActiveButtons
+            .Where(b => !FilterActive || b.MatchesFilter(_activeFilter) > 0)
+            .ToList();
+    }
 
     public override void WindowOnGUI()
     {
@@ -176,29 +176,29 @@ public class Page_BetterModConfig : Page_ModsConfig
         CrossPromotionManager.Update();
     }
 
-    public override void DoWindowContents(Rect canvas)
+    public override void DoWindowContents(Rect rect)
     {
         CheckResized();
         HandleKeyboardNavigation();
 
         var iconBarHeight = IconSize + SmallMargin;
-        var colWidth = Mathf.FloorToInt(canvas.width / 5);
+        var colWidth = Mathf.FloorToInt(rect.width / 5);
 
         var availableRect = new Rect(
-            canvas.xMin,
-            canvas.yMin,
+            rect.xMin,
+            rect.yMin,
             colWidth,
-            canvas.height - SmallMargin - iconBarHeight);
+            rect.height - SmallMargin - iconBarHeight);
         var moreModButtonsRect = new Rect(
-            canvas.xMin,
+            rect.xMin,
             availableRect.yMax + SmallMargin,
             colWidth,
             iconBarHeight);
         var activeRect = new Rect(
             availableRect.xMax + SmallMargin,
-            canvas.yMin,
+            rect.yMin,
             colWidth,
-            canvas.height - SmallMargin - iconBarHeight);
+            rect.height - SmallMargin - iconBarHeight);
         var modSetButtonsRect = new Rect(
             activeRect.xMin,
             activeRect.yMax + SmallMargin,
@@ -206,17 +206,15 @@ public class Page_BetterModConfig : Page_ModsConfig
             iconBarHeight);
         var detailRect = new Rect(
             activeRect.xMax + SmallMargin,
-            canvas.yMin,
-            canvas.width - ((colWidth + SmallMargin) * 2),
-            canvas.height - SmallMargin - iconBarHeight);
+            rect.yMin,
+            rect.width - ((colWidth + SmallMargin) * 2),
+            rect.height - SmallMargin - iconBarHeight);
         var modButtonsRect = new Rect(
             detailRect.xMin,
             detailRect.yMax + SmallMargin,
             detailRect.width,
             iconBarHeight);
 
-        // if ( !DraggingManager.Dragging && !( Mouse.IsOver( availableRect ) || Mouse.IsOver( activeRect ) ) )
-        //     GUI.DragWindow();
         DoAvailableMods(availableRect);
         DoActiveMods(activeRect);
         DoDetails(detailRect);
@@ -228,7 +226,7 @@ public class Page_BetterModConfig : Page_ModsConfig
 
     private void CheckResized()
     {
-        if (windowRect.width == _width)
+        if (windowRect.width.Equals(_width))
         {
             return;
         }
@@ -256,7 +254,7 @@ public class Page_BetterModConfig : Page_ModsConfig
         if (Utilities.ButtonIcon(ref iconRect, Ludeon, I18n.GetMoreMods_LudeonForums, Status_Plus,
                 Direction8Way.NorthWest))
         {
-            Application.OpenURL("http://rimworldgame.com/getmods");
+            Application.OpenURL("https://rimworldgame.com/getmods");
         }
 
         iconRect.x = canvas.xMin;
@@ -275,14 +273,14 @@ public class Page_BetterModConfig : Page_ModsConfig
         }
     }
 
-    private void DoActiveModButtons(Rect canvas)
+    private void DoActiveModButtons(Rect rect)
     {
-        Widgets.DrawBoxSolid(canvas, SlightlyDarkBackground);
-        canvas = canvas.ContractedBy(SmallMargin / 2f);
+        Widgets.DrawBoxSolid(rect, SlightlyDarkBackground);
+        rect = rect.ContractedBy(SmallMargin / 2f);
 
         var iconRect = new Rect(
-            canvas.xMax - IconSize,
-            canvas.yMin,
+            rect.xMax - IconSize,
+            rect.yMin,
             IconSize,
             IconSize);
         if (Utilities.ButtonIcon(ref iconRect, Resources.File, I18n.ModListsTip))
@@ -290,27 +288,23 @@ public class Page_BetterModConfig : Page_ModsConfig
             DoModListFloatMenu();
         }
 
-        if (ModButtonManager.ActiveMods.Any(mod => mod.Source == ContentSource.SteamWorkshop))
+        if (ModButtonManager.ActiveMods.Any(mod => mod.Source == ContentSource.SteamWorkshop) &&
+            Utilities.ButtonIcon(ref iconRect, Folder, I18n.CreateLocalCopies, Status_Plus))
         {
-            if (Utilities.ButtonIcon(ref iconRect, Folder, I18n.CreateLocalCopies, Status_Plus))
-            {
-                IO.CreateLocalCopies(ModButtonManager.ActiveMods);
-            }
+            IO.CreateLocalCopies(ModButtonManager.ActiveMods);
         }
 
         if (ModButtonManager.ActiveButtons.OfType<ModButton_Missing>()
-            .Any(b => b.SteamWorkshopId.IsValidSteamWorkshopIdentifier()))
+                .Any(b => b.SteamWorkshopId.IsValidSteamWorkshopIdentifier()) && Utilities.ButtonIcon(ref iconRect,
+                Steam, I18n.SubscribeAllMissing, Status_Plus,
+                Direction8Way.NorthWest))
         {
-            if (Utilities.ButtonIcon(ref iconRect, Steam, I18n.SubscribeAllMissing, Status_Plus,
-                    Direction8Way.NorthWest))
-            {
-                Workshop.Subscribe(ModButtonManager.ActiveButtons.OfType<ModButton_Missing>()
-                    .Where(b => b.SteamWorkshopId.IsValidSteamWorkshopIdentifier())
-                    .Select(b => b.SteamWorkshopId.ToString()));
-            }
+            Workshop.Subscribe(ModButtonManager.ActiveButtons.OfType<ModButton_Missing>()
+                .Where(b => b.SteamWorkshopId.IsValidSteamWorkshopIdentifier())
+                .Select(b => b.SteamWorkshopId.ToString()));
         }
 
-        iconRect.x = canvas.xMin + SmallMargin;
+        iconRect.x = rect.xMin + SmallMargin;
         var severityThreshold = 2;
         var relevantIssues =
             ModButtonManager.Issues.Where(i => i.Severity >= severityThreshold);
@@ -339,15 +333,13 @@ public class Page_BetterModConfig : Page_ModsConfig
             iconRect.x += IconSize + SmallMargin;
         }
 
-        if (ModButtonManager.ActiveButtons.Count > 0)
+        if (ModButtonManager.ActiveButtons.Count > 0 && Utilities.ButtonIcon(ref iconRect, Spinner[0], I18n.ResetMods,
+                mouseOverColor: Color.red,
+                direction: UIDirection.RightThenDown))
         {
-            if (Utilities.ButtonIcon(ref iconRect, Spinner[0], I18n.ResetMods, mouseOverColor: Color.red,
-                    direction: UIDirection.RightThenDown))
-            {
-                Find.WindowStack.Add(new Dialog_MessageBox(I18n.ConfirmResetMods, I18n.Yes,
-                    ResetModListWithHistory, I18n.Cancel,
-                    buttonADestructive: true));
-            }
+            Find.WindowStack.Add(new Dialog_MessageBox(I18n.ConfirmResetMods, I18n.Yes,
+                ResetModListWithHistory, I18n.Cancel,
+                buttonADestructive: true));
         }
 
         // Undo button
@@ -559,10 +551,10 @@ public class Page_BetterModConfig : Page_ModsConfig
                     GUI.FocusControl(focus.ToString());
                     break;
                 case FocusArea.Available:
-                    SelectAt(FilteredAvailableButtons, _availableScrollPosition);
+                    SelectAt(GetFilteredAvailableButtons(), _availableScrollPosition);
                     break;
                 case FocusArea.Active:
-                    SelectAt(FilteredActiveButtons, _activeScrollPosition);
+                    SelectAt(GetFilteredActiveButtons(), _activeScrollPosition);
                     break;
             }
 
@@ -574,25 +566,25 @@ public class Page_BetterModConfig : Page_ModsConfig
             switch (key)
             {
                 case KeyCode.UpArrow:
-                    SelectPrevious(FilteredAvailableButtons);
+                    SelectPrevious(GetFilteredAvailableButtons());
                     break;
                 case KeyCode.DownArrow:
-                    SelectNext(FilteredAvailableButtons);
+                    SelectNext(GetFilteredAvailableButtons());
                     break;
                 case KeyCode.PageUp:
-                    SelectFirst(FilteredAvailableButtons);
+                    SelectFirst(GetFilteredAvailableButtons());
                     break;
                 case KeyCode.PageDown:
-                    SelectLast(FilteredAvailableButtons);
+                    SelectLast(GetFilteredAvailableButtons());
                     break;
                 case KeyCode.Return:
                 case KeyCode.KeypadEnter:
                     RecordModListState();
                     Selected.Active = true;
-                    if (FilteredAvailableButtons.Any())
+                    if (GetFilteredAvailableButtons().Any())
                     {
-                        var index = Math.Min(_focusElement, FilteredAvailableButtons.Count - 1);
-                        Selected = FilteredAvailableButtons.ElementAt(index);
+                        var index = Math.Min(_focusElement, GetFilteredAvailableButtons().Count - 1);
+                        Selected = GetFilteredAvailableButtons().ElementAt(index);
                     }
                     else
                     {
@@ -609,7 +601,7 @@ public class Page_BetterModConfig : Page_ModsConfig
                     }
                     else
                     {
-                        SelectAt(FilteredActiveButtons, _availableScrollPosition, _activeScrollPosition);
+                        SelectAt(GetFilteredActiveButtons(), _availableScrollPosition, _activeScrollPosition);
                     }
 
                     break;
@@ -633,7 +625,7 @@ public class Page_BetterModConfig : Page_ModsConfig
                 }
                 else
                 {
-                    SelectPrevious(FilteredActiveButtons);
+                    SelectPrevious(GetFilteredActiveButtons());
                 }
 
                 break;
@@ -644,7 +636,7 @@ public class Page_BetterModConfig : Page_ModsConfig
                 }
                 else
                 {
-                    SelectNext(FilteredActiveButtons);
+                    SelectNext(GetFilteredActiveButtons());
                 }
 
                 break;
@@ -655,7 +647,7 @@ public class Page_BetterModConfig : Page_ModsConfig
                 }
                 else
                 {
-                    SelectFirst(FilteredActiveButtons);
+                    SelectFirst(GetFilteredActiveButtons());
                 }
 
                 break;
@@ -666,7 +658,7 @@ public class Page_BetterModConfig : Page_ModsConfig
                 }
                 else
                 {
-                    SelectLast(FilteredActiveButtons);
+                    SelectLast(GetFilteredActiveButtons());
                 }
 
                 break;
@@ -675,10 +667,10 @@ public class Page_BetterModConfig : Page_ModsConfig
             case KeyCode.Delete:
                 RecordModListState();
                 Selected.Active = false;
-                if (FilteredActiveButtons.Any())
+                if (GetFilteredActiveButtons().Any())
                 {
-                    var index = Math.Min(_focusElement, FilteredActiveButtons.Count - 1);
-                    Selected = FilteredActiveButtons.ElementAt(index);
+                    var index = Math.Min(_focusElement, GetFilteredActiveButtons().Count - 1);
+                    Selected = GetFilteredActiveButtons().ElementAt(index);
                 }
                 else
                 {
@@ -695,7 +687,7 @@ public class Page_BetterModConfig : Page_ModsConfig
                 }
                 else
                 {
-                    SelectAt(FilteredAvailableButtons, _activeScrollPosition, _availableScrollPosition);
+                    SelectAt(GetFilteredAvailableButtons(), _activeScrollPosition, _availableScrollPosition);
                 }
 
                 break;
@@ -713,7 +705,7 @@ public class Page_BetterModConfig : Page_ModsConfig
 
         // is only called from active.
         ModButtonManager.Insert(Selected,
-            ModButtonManager.ActiveButtons.IndexOf(FilteredActiveButtons.ElementAt(_focusElement - 1)));
+            ModButtonManager.ActiveButtons.IndexOf(GetFilteredActiveButtons().ElementAt(_focusElement - 1)));
         Selected = Selected; // sets _focusElement, plays sound.
     }
 
@@ -733,7 +725,7 @@ public class Page_BetterModConfig : Page_ModsConfig
 
     private void MoveDown()
     {
-        if (_focusElement >= FilteredActiveButtons.Count - 1)
+        if (_focusElement >= GetFilteredActiveButtons().Count - 1)
         {
             return;
         }
@@ -742,7 +734,7 @@ public class Page_BetterModConfig : Page_ModsConfig
 
         // is only called from active.
         ModButtonManager.Insert(Selected,
-            ModButtonManager.ActiveButtons.IndexOf(FilteredActiveButtons.ElementAt(_focusElement + 1)) + 1);
+            ModButtonManager.ActiveButtons.IndexOf(GetFilteredActiveButtons().ElementAt(_focusElement + 1)) + 1);
         Selected = Selected; // sets _focusElement, plays sound.
     }
 
@@ -955,10 +947,10 @@ public class Page_BetterModConfig : Page_ModsConfig
 
     private void DoAvailableMods(Rect canvas)
     {
-        Utilities.DoLabel(ref canvas, I18n.AvailableMods);
         Widgets.DrawBoxSolid(canvas, SlightlyDarkBackground);
 
-        var buttons = new List<ModButton>(FilteredAvailableButtons);
+        var buttons = new List<ModButton>(GetFilteredAvailableButtons());
+        Utilities.DoLabel(ref canvas, "Fluffy.ModManager.AvailableModsCount".Translate(buttons.Count));
         var filterRect = new Rect(
             canvas.xMin,
             canvas.yMin,
@@ -1039,26 +1031,26 @@ public class Page_BetterModConfig : Page_ModsConfig
         GUI.color = Color.white;
     }
 
-    private void DoActiveMods(Rect canvas)
+    private void DoActiveMods(Rect rect)
     {
-        Utilities.DoLabel(ref canvas, I18n.ActiveMods);
-        Widgets.DrawBoxSolid(canvas, SlightlyDarkBackground);
+        Widgets.DrawBoxSolid(rect, SlightlyDarkBackground);
 
-        var buttons = FilteredActiveButtons;
+        var buttons = GetFilteredActiveButtons();
+        Utilities.DoLabel(ref rect, "Fluffy.ModManager.ActiveModsCount".Translate(buttons.Count));
         var filterRect = new Rect(
-            canvas.xMin,
-            canvas.yMin,
-            canvas.width,
+            rect.xMin,
+            rect.yMin,
+            rect.width,
             FilterHeight);
         var outRect = new Rect(
-            canvas.xMin,
+            rect.xMin,
             filterRect.yMax + SmallMargin,
-            canvas.width,
-            canvas.height - FilterHeight - SmallMargin);
+            rect.width,
+            rect.height - FilterHeight - SmallMargin);
         var viewRect = new Rect(
-            canvas.xMin,
+            rect.xMin,
             filterRect.yMax + SmallMargin,
-            canvas.width,
+            rect.width,
             Mathf.Max(ModButtonHeight * buttons.Count, outRect.height));
         if (viewRect.height > outRect.height)
         {
@@ -1245,14 +1237,14 @@ public class Page_BetterModConfig : Page_ModsConfig
         // filter was changed, which means Selected may now be invisible, and index may have changed.
         if (ModButtonManager.ActiveButtons.Contains(Selected))
         {
-            if (!FilteredActiveButtons.Contains(Selected))
+            if (!GetFilteredActiveButtons().Contains(Selected))
             {
-                _selected = FilteredActiveButtons.FirstOrDefault();
+                _selected = GetFilteredActiveButtons().FirstOrDefault();
                 _focusElement = 0;
             }
             else
             {
-                _focusElement = FilteredActiveButtons.FirstIndexOf(b => b == _selected);
+                _focusElement = GetFilteredActiveButtons().FirstIndexOf(b => b == _selected);
             }
         }
 
@@ -1267,14 +1259,14 @@ public class Page_BetterModConfig : Page_ModsConfig
             return;
         }
 
-        if (!FilteredAvailableButtons.Contains(available))
+        if (!GetFilteredAvailableButtons().Contains(available))
         {
-            _selected = FilteredAvailableButtons.FirstOrDefault();
+            _selected = GetFilteredAvailableButtons().FirstOrDefault();
             _focusElement = 0;
         }
         else
         {
-            _focusElement = FilteredAvailableButtons.FirstIndexOf(b => b == _selected);
+            _focusElement = GetFilteredAvailableButtons().FirstIndexOf(b => b == _selected);
         }
     }
 

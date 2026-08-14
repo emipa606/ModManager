@@ -23,7 +23,7 @@ public static class I18n
     public static readonly string Title = "Title".Translate(); // core
     public static readonly string Author = "Author".Translate(); // core
 
-    public static string Unknown = Key("Unknown").Translate();
+    public static readonly string Unknown = Key("Unknown").Translate();
     public static readonly string ModsChanged = "ModsChanged".Translate();
     public static readonly string Later = Key("Later").Translate();
     public static readonly string Dependencies = Key("Dependencies").Translate();
@@ -38,19 +38,22 @@ public static class I18n
 
     public static readonly string CurrentVersion = Key("CurrentVersion").Translate();
 
-    public static string CoreNotFirst = Key("CoreNotFirst").Translate();
+    public static readonly string CoreNotFirst = Key("CoreNotFirst").Translate();
 
     public static readonly string GetMoreMods_SteamWorkshop = Key("GetMoreMods_SteamWorkshop").Translate();
     public static readonly string GetMoreMods_LudeonForums = Key("GetMoreMods_LudeonForums").Translate();
     public static readonly string UnSubscribe = Key("SteamWorkshop.UnSubscribe").Translate();
     public static readonly string ConfirmSteamWorkshopUpload = "ConfirmSteamWorkshopUpload".Translate(); // core
     public static readonly string ConfirmContentAuthor = "ConfirmContentAuthor".Translate(); // core
-    public static string RebuildingModList_Key = Key("RebuildingModList");
-    [Obsolete] public static string ExportModList = Key("ExportModList").Translate();
-    [Obsolete] public static string ImportModListFromClipboard = Key("ImportModList").Translate();
-    [Obsolete] public static string LoadModList = Key("LoadModList").Translate();
-    [Obsolete] public static string AddModList = Key("AddModList").Translate();
-    [Obsolete] public static string SaveModList = Key("SaveModList").Translate();
+    public static readonly string RebuildingModList_Key = Key("RebuildingModList");
+    [Obsolete("No longer used")] public static readonly string ExportModList = Key("ExportModList").Translate();
+
+    [Obsolete("No longer used")]
+    public static readonly string ImportModListFromClipboard = Key("ImportModList").Translate();
+
+    [Obsolete("No longer used")] public static readonly string LoadModList = Key("LoadModList").Translate();
+    [Obsolete("No longer used")] public static readonly string AddModList = Key("AddModList").Translate();
+    [Obsolete("No longer used")] public static readonly string SaveModList = Key("SaveModList").Translate();
     public static readonly string DeleteModList = Key("DeleteModList").Translate();
     public static readonly string RenameModList = Key("RenameModList").Translate();
 
@@ -68,8 +71,9 @@ public static class I18n
 
     public static readonly string CreateLocalCopies = Key("CreateLocalCopies").Translate();
 
-    public static string NeedsWellFormattedTargetVersion = "MessageModNeedsWellFormattedTargetVersion".Translate(
-        VersionControl.CurrentVersionString);
+    public static readonly string NeedsWellFormattedTargetVersion =
+        "MessageModNeedsWellFormattedTargetVersion".Translate(
+            VersionControl.CurrentVersionString);
 
     // Modlists
     public static readonly string ModListsTip = Key("ModListsTip").Translate();
@@ -86,15 +90,15 @@ public static class I18n
     public static readonly string CopyToClipboard = Key("CopyToClipboard").Translate();
 
     public static readonly string NameTooShort = Key("NameTooShort").Translate();
-    public static string ImportModListFromSave = Key("LoadModListFromSave").Translate();
-    public static string Problems = Key("Problems").Translate();
+    public static readonly string ImportModListFromSave = Key("LoadModListFromSave").Translate();
+    public static readonly string Problems = Key("Problems").Translate();
 
     public static readonly string AddToModList = Key("AddToModList").Translate();
     public static readonly string RemoveFromModList = Key("RemoveFromModList").Translate();
 
 
     // resolvers
-    public static string MoveCoreToFirst = Key("MoveCoreToFirst").Translate();
+    public static readonly string MoveCoreToFirst = Key("MoveCoreToFirst").Translate();
 
 
     public static readonly string ChangeColour = Key("ChangeColour").Translate();
@@ -104,8 +108,8 @@ public static class I18n
     public static readonly string DialogConfirmIssuesCritical = Key("DialogConfirmIssuesCritical").Translate();
 
     // manifest
-    public static string ManifestNotImplemented = Key("ManifestNotImplemented").Translate();
-    public static string FetchingOnlineManifest = Key("FetchingOnlineManifest").Translate();
+    public static readonly string ManifestNotImplemented = Key("ManifestNotImplemented").Translate();
+    public static readonly string FetchingOnlineManifest = Key("FetchingOnlineManifest").Translate();
 
     public static readonly string LatestVersion = Key("LatestVersion").Translate();
 
@@ -378,12 +382,6 @@ public static class I18n
             Key("ContentSource", mod.Source.ToString()).Translate());
     }
 
-    //        public static string NoMatchingModInstalled(string name, Version desired, Dependency.EqualityOperator op )
-    //        {
-    //            return Key( "NoMatchingModInstalled_Version" )
-    //                .Translate( name, VersionControl.CurrentMajor + "." + VersionControl.CurrentMinor, desired,
-    //                    Dependency.OperatorToString( op ) );
-    //        }
     public static string NoMatchingModInstalled(string name)
     {
         return Key("NoMatchingModInstalled")

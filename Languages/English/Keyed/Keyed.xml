@@ -3,7 +3,9 @@
   <!-- cancel button on confirmation(s) -->
   <Cancel>Cancel</Cancel>
   <Fluffy.ModManager.AvailableMods>Available</Fluffy.ModManager.AvailableMods>
+  <Fluffy.ModManager.AvailableModsCount>Available ({0})</Fluffy.ModManager.AvailableModsCount>
   <Fluffy.ModManager.ActiveMods>Active</Fluffy.ModManager.ActiveMods>
+  <Fluffy.ModManager.ActiveModsCount>Active ({0})</Fluffy.ModManager.ActiveModsCount>
   <Fluffy.ModManager.Preview>Preview</Fluffy.ModManager.Preview>
   <Fluffy.ModManager.Dependencies>Dependencies</Fluffy.ModManager.Dependencies>
   <Fluffy.ModManager.Problems>Problems</Fluffy.ModManager.Problems>

@@ -189,4 +189,6 @@
   <!-- End replacement strings -->
   <Fluffy.ModManager.Undo>Отменить</Fluffy.ModManager.Undo>
   <Fluffy.ModManager.Redo>Повторить</Fluffy.ModManager.Redo>
+  <Fluffy.ModManager.AvailableModsCount>Доступно ({0})</Fluffy.ModManager.AvailableModsCount>
+  <Fluffy.ModManager.ActiveModsCount>Активно ({0})</Fluffy.ModManager.ActiveModsCount>
 </LanguageData>

@@ -10,6 +10,7 @@ Update of Fluffys mod https://steamcommunity.com/sharedfiles/filedetails/?id=150
 -  Mods already tagged as translation will have the translation-checkbox pre-filled
 -  Added a dialog to set a custom changenote when publishing an update of a mod
 -  Added selectable background color
+-  Added undo/redo buttons
 
 
 
@@ -141,4 +142,4 @@ Parts of this mod were created by, or derived from works created by;
 
  
 
-[![Image](https://img.shields.io/github/v/release/emipa606/ModManager?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/3306654341) | tags: local copies, mod management, load order
+[![Image](https://img.shields.io/github/v/release/emipa606/ModManager?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/3306654341) | local copies, mod management, load order

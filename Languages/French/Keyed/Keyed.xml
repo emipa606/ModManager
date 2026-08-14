@@ -185,4 +185,6 @@
   <!-- End replacement strings -->
   <Fluffy.ModManager.Undo>Annuler</Fluffy.ModManager.Undo>
   <Fluffy.ModManager.Redo>Refaire</Fluffy.ModManager.Redo>
+  <Fluffy.ModManager.AvailableModsCount>Disponible ({0})</Fluffy.ModManager.AvailableModsCount>
+  <Fluffy.ModManager.ActiveModsCount>Actif ({0})</Fluffy.ModManager.ActiveModsCount>
 </LanguageData>

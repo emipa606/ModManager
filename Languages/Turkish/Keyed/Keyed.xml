@@ -189,4 +189,6 @@
   <!-- End replacement strings -->
   <Fluffy.ModManager.Undo>Geri al</Fluffy.ModManager.Undo>
   <Fluffy.ModManager.Redo>Yeniden yap</Fluffy.ModManager.Redo>
+  <Fluffy.ModManager.AvailableModsCount>Mevcut ({0})</Fluffy.ModManager.AvailableModsCount>
+  <Fluffy.ModManager.ActiveModsCount>Etkin ({0})</Fluffy.ModManager.ActiveModsCount>
 </LanguageData>

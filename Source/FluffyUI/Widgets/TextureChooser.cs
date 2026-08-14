@@ -28,8 +28,7 @@ public class TextureChooser
         }
         catch (Exception ex)
         {
-            throw new Exception(
-                $"Include left/right arrows at 'UI/Icons/[Left|Right]Arrow' when using TextureChooser.{ex}");
+            Log.Warning($"Include left/right arrows at 'UI/Icons/[Left|Right]Arrow' when using TextureChooser.{ex}");
         }
     }
 
