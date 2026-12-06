@@ -8,11 +8,11 @@ using Verse.Steam;
 
 namespace ModManager;
 
-public class Private_Fields
+public static class Private_Fields
 {
     /**
      * RimWorld rebuilds the entire mod list whenever an item is installed, uninstalled or even subscribed to.
-     * 
+     *
      * This is patently rediculous, as we know exactly what items were manipulated.
      */
 

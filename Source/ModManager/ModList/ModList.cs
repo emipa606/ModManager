@@ -14,7 +14,6 @@ namespace ModManager;
 
 public class ModList : IExposable, IRenameable
 {
-    // TODO: figure out if/how we can ignore unknown fields in the deserializer
     private static readonly IDeserializer Deserializer = new DeserializerBuilder().Build();
     private Color _color = Color.white;
     private List<string> _modIds = [];
@@ -213,18 +212,21 @@ public class ModList : IExposable, IRenameable
 
     public static ModList FromXml(string source)
     {
+        var tempFile = CreateTempFile();
+
         try
         {
-            var tempFile = Path.GetTempFileName();
-            File.AppendAllText(tempFile, source);
-            var modList = FromFile(tempFile);
-            File.Delete(tempFile);
-            return modList;
+            File.WriteAllText(tempFile, source);
+            return FromFile(tempFile);
         }
         catch (Exception)
         {
             ModListManager.Notify_ModListsChanged();
             throw;
+        }
+        finally
+        {
+            File.Delete(tempFile);
         }
     }
 
@@ -322,19 +324,25 @@ public class ModList : IExposable, IRenameable
         while (true)
         {
             Debug.Log(new string('\t', lvl) + obj);
-            if (obj is Dictionary<object, object> dict)
+            switch (obj)
             {
-                foreach (var entry in dict)
+                case Dictionary<object, object> dict:
                 {
-                    LogObject(entry, lvl + 1);
-                }
-            }
+                    foreach (var entry in dict)
+                    {
+                        LogObject(entry, lvl + 1);
+                    }
 
-            if (obj is List<object> list)
-            {
-                foreach (var entry in list)
+                    break;
+                }
+                case List<object> list:
                 {
-                    LogObject(entry, lvl + 1);
+                    foreach (var entry in list)
+                    {
+                        LogObject(entry, lvl + 1);
+                    }
+
+                    break;
                 }
             }
 
@@ -343,16 +351,14 @@ public class ModList : IExposable, IRenameable
                 return;
             }
 
-            Debug.Log($"{new string('\t', lvl)}{pair.Key}: {pair.Value}");
-            if (pair.Value is List<object> list2)
+            switch (pair.Value)
             {
-                LogObject(list2, lvl);
-            }
-
-            if (pair.Value is Dictionary<object, object> dict2)
-            {
-                obj = dict2;
-                continue;
+                case List<object> list2:
+                    LogObject(list2, lvl);
+                    break;
+                case Dictionary<object, object> dict2:
+                    obj = dict2;
+                    continue;
             }
 
             break;
@@ -370,10 +376,10 @@ public class ModList : IExposable, IRenameable
     public string ToXml()
     {
         var originalName = Name;
+        var tempFile = CreateTempFile();
 
         try
         {
-            var tempFile = Path.GetTempFileName();
             Name = Path.GetFileNameWithoutExtension(tempFile);
             Scribe.saver.InitSaving(tempFile, ModListManager.RootElement);
             ExposeData();
@@ -384,9 +390,7 @@ public class ModList : IExposable, IRenameable
             }
 
             var returnValue = File.ReadAllText(tempFile);
-            File.Delete(tempFile);
             File.Delete(ModListManager.FilePath(this));
-            Name = originalName;
             return returnValue;
         }
         catch (Exception)
@@ -394,6 +398,22 @@ public class ModList : IExposable, IRenameable
             ModListManager.Notify_ModListsChanged();
             throw;
         }
+        finally
+        {
+            File.Delete(tempFile);
+            Name = originalName;
+        }
+    }
+
+    private static string CreateTempFile()
+    {
+        var path = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        using (new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+        {
+            // unused
+        }
+
+        return path;
     }
 
 

@@ -56,7 +56,6 @@ public abstract class Dependency : ModDependency
         }
     }
 
-    // todo: add enum for severity
     public virtual int Severity => IsSatisfied ? 0 : 1;
 
     public virtual Color Color => Color.white;

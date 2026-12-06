@@ -1,26 +1,29 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <AssemblyName>0ColourPicker</AssemblyName>
-    <AssemblyTitle>ColourPicker</AssemblyTitle>
-    <Product>ColourPicker</Product>
-    <OutputPath>../../1.5/Assemblies</OutputPath>
-    <TargetFramework>net481</TargetFramework>
+    <OutputPath>../../1.6/Assemblies</OutputPath>
+    <TargetFramework>net48</TargetFramework>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
     <DebugType>None</DebugType>
     <LangVersion>latest</LangVersion>
-    <FileVersion>1.5.6</FileVersion>
-    <Copyright>Copyright © 2015-2021</Copyright>
+    <FileVersion>1.6.9</FileVersion>
+    <Copyright>© Fluffy 2026 - =======================================================================</Copyright>
+    <AssemblyVersion>1.6</AssemblyVersion>
+    <Product>Mod Manager (Continued)</Product>
+    <Nullable>warnings</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Lib.Harmony">
+      <Version>3.0.0-rc.2</Version>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
     <PackageReference Include="Krafs.Rimworld.Ref">
       <Version>*</Version>
       <ExcludeAssets>runtime</ExcludeAssets>
       <IncludeAssets>compile; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Lib.Harmony">
-      <Version>*</Version>
-      <ExcludeAssets>runtime</ExcludeAssets>
-    </PackageReference>
   </ItemGroup>
+  <Target Name="KillRimWorld" BeforeTargets="Clean;Build">
+    <Exec Command="tasklist /FI &quot;IMAGENAME eq RimWorld.exe&quot; | find /I &quot;RimWorld.exe&quot; &amp;gt;nul &amp;amp;&amp;amp; taskkill /F /IM RimWorld.exe" IgnoreExitCode="true" />
+  </Target>
 </Project>

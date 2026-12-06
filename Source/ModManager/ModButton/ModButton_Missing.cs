@@ -28,7 +28,7 @@ public sealed class ModButton_Missing(string id, string name, ulong steamWorksho
         }
     }
 
-    private Color Color => Color.gray;
+    private static Color Color => Color.gray;
 
     public override IEnumerable<Dependency> Requirements => Manifest.EmptyRequirementList;
 
@@ -75,15 +75,4 @@ public sealed class ModButton_Missing(string id, string name, ulong steamWorksho
     {
         DrawRequirements(ref canvas);
     }
-    //        {
-    //            get
-    //            {
-    //                if ( _issues == null )
-    //                {
-    //                    _issues = new List<ModRequirement>();
-    //                    _issues.Add( ModRequirement.MissingMod( this ) );
-    //                }
-    //                return _issues;
-    //            }
-    //        }
 }

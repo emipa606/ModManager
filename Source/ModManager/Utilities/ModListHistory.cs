@@ -81,7 +81,7 @@ public class ModListHistory
 
         // Get and return the previous state
         var previousState = _undoStack.Pop();
-        return [..previousState.ModOrder];
+        return [.. previousState.ModOrder];
     }
 
     /// <summary>
@@ -104,7 +104,7 @@ public class ModListHistory
 
         // Get and return the next state
         var nextState = _redoStack.Pop();
-        return [..nextState.ModOrder];
+        return [.. nextState.ModOrder];
     }
 
     /// <summary>
@@ -121,7 +121,7 @@ public class ModListHistory
     /// </summary>
     private class ModListSnapshot(List<string> modOrder) : IEquatable<ModListSnapshot>
     {
-        public List<string> ModOrder { get; } = [..modOrder];
+        public List<string> ModOrder { get; } = [.. modOrder];
         public DateTime Timestamp { get; } = DateTime.Now;
 
         public bool Equals(ModListSnapshot other)

@@ -19,18 +19,7 @@ public class ModManager : Mod
         UserData = new UserData();
         Settings = GetSettings<ModManagerSettings>();
 
-        var harmonyInstance = new Harmony("fluffy.modmanager");
-
-#if DEBUG
-            Harmony.DEBUG = true;
-#endif
-        harmonyInstance.PatchAll(Assembly.GetExecutingAssembly());
-
-#if DEBUG_PROFILE
-            LongEventHandler.ExecuteWhenFinished( () => new Profiler( typeof( Page_BetterModConfig ).GetMethod(
-                                                                          nameof( Page_BetterModConfig.DoWindowContents
-                                                                          ) ) ) );
-#endif
+        new Harmony("fluffy.modmanager").PatchAll(Assembly.GetExecutingAssembly());
     }
 
     public static ModManager Instance { get; private set; }
@@ -51,9 +40,9 @@ public class ModManager : Mod
         CrossPromotionManager.Notify_CrossPromotionPathChanged();
     }
 
-    public override void DoSettingsWindowContents(Rect canvas)
+    public override void DoSettingsWindowContents(Rect inRect)
     {
-        base.DoSettingsWindowContents(canvas);
-        Settings.DoWindowContents(canvas);
+        base.DoSettingsWindowContents(inRect);
+        Settings.DoWindowContents(inRect);
     }
 }

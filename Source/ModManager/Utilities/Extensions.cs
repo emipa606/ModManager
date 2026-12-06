@@ -17,7 +17,6 @@ public static class Extensions
 
     public static string SanitizeYaml(this string msg)
     {
-        // TODO: conditionally escape only when needed
         return $"'{msg.Replace("'", "''")}'";
     }
 

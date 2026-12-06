@@ -18,7 +18,7 @@ public class FloatMenuOption_Aligned : FloatMenuOption
     private static readonly Color BGDisabled = new ColorInt(40, 40, 40).ToColor;
     private static readonly Color BGHover = new ColorInt(29, 45, 50).ToColor;
     private static readonly Color TextActive = Color.white;
-    private static readonly Color TextDisabled = new Color(.9f, .9f, .9f);
+    private static readonly Color TextDisabled = new(.9f, .9f, .9f);
 
     private readonly Direction extraPartAlignment;
 
@@ -120,8 +120,8 @@ public class FloatMenuOption_Aligned : FloatMenuOption
         Widgets.Label(labelRect, Label, textColor, TextAnchor.MiddleLeft);
 
 
-        var result = doExtraPart && extraPartOnGUI(extraPartRect)
-                     || Verse.Widgets.ButtonInvisible(optionRect);
+        var result = extraPartOnGUI != null && (doExtraPart && extraPartOnGUI(extraPartRect)
+                                                || Verse.Widgets.ButtonInvisible(optionRect));
         GUI.color = color;
         if (!result)
         {

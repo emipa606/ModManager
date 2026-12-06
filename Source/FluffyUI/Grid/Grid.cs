@@ -72,7 +72,7 @@ public class Grid
     private Vector2 Size => rect.size - gutters;
 
     private Vector2 Available =>
-        new Vector2(
+        new(
             Right ? rect.xMax - (gutters.x / 2f) - pos.x : pos.x - (rect.xMin + (gutters.x / 2f)),
             Down ? rect.yMax - (gutters.y / 2f) - pos.y : pos.y - (rect.yMin + (gutters.y / 2f)));
 

@@ -22,26 +22,28 @@ public class Manifest
 
     public static readonly List<Dependency> EmptyRequirementList = [];
 
-    // dependencies and incompatibilities are still relevant in the manifest because versioning is not a thing in vanilla
-    private readonly List<VersionedDependency> dependencies = [];
-
     public readonly List<Dependency> Dependencies = [];
     private readonly List<Dependency> Incompatibilities = [];
+
+    public readonly List<Dependency> LoadAfter = [];
+
+    public readonly List<Dependency> LoadBefore = [];
+
+    // dependencies and incompatibilities are still relevant in the manifest because versioning is not a thing in vanilla
+    private readonly List<VersionedDependency> dependencies = [];
     private readonly List<Incompatible> incompatibleWith = [];
 
     [Obsolete("dependency management has been implemented in RW from 1.1 onwards.")]
     private readonly List<LoadOrder_After> loadAfter = [];
 
-    public readonly List<Dependency> LoadAfter = [];
-
     [Obsolete("dependency management has been implemented in RW from 1.1 onwards.")]
     private readonly List<LoadOrder_Before> loadBefore = [];
 
-    public readonly List<Dependency> LoadBefore = [];
     public readonly bool showCrossPromotions = true;
 
     // idem for version itself, also version checking requires this
     private readonly string version;
+    public ModMetaData Mod;
     private List<Dependency> _requirements;
     public string downloadUri;
 
@@ -52,7 +54,6 @@ public class Manifest
 #pragma warning disable 649
     internal string manifestUri;
 #pragma warning restore 649
-    public ModMetaData Mod;
 
     // source mod
     public SourceSync sourceSync;
@@ -171,36 +172,26 @@ public class Manifest
         }
 
         // copy any information from vanilla metadata
-        foreach (var before in mod.LoadBefore)
+        foreach (var before in mod.LoadBefore.Where(before => !manifest.LoadBefore.Any(d => d.packageId == before)))
         {
-            if (!manifest.LoadBefore.Any(d => d.packageId == before))
-            {
-                manifest.LoadBefore.Add(new LoadOrder_Before(manifest, before));
-            }
+            manifest.LoadBefore.Add(new LoadOrder_Before(manifest, before));
         }
 
-        foreach (var after in mod.LoadAfter)
+        foreach (var after in mod.LoadAfter.Where(after => !manifest.LoadAfter.Any(d => d.packageId == after)))
         {
-            if (!manifest.LoadAfter.Any(d => d.packageId == after))
-            {
-                manifest.LoadAfter.Add(new LoadOrder_After(manifest, after));
-            }
+            manifest.LoadAfter.Add(new LoadOrder_After(manifest, after));
         }
 
-        foreach (var incomp in mod.IncompatibleWith)
+        foreach (var incomp in mod.IncompatibleWith.Where(incomp =>
+                     !manifest.Incompatibilities.Any(d => d.packageId == incomp)))
         {
-            if (!manifest.Incompatibilities.Any(d => d.packageId == incomp))
-            {
-                manifest.Incompatibilities.Add(new Incompatible(manifest, incomp));
-            }
+            manifest.Incompatibilities.Add(new Incompatible(manifest, incomp));
         }
 
-        foreach (var depend in mod.Dependencies)
+        foreach (var depend in mod.Dependencies.Where(depend =>
+                     !manifest.Dependencies.Any(d => d.packageId == depend.packageId)))
         {
-            if (!manifest.Dependencies.Any(d => d.packageId == depend.packageId))
-            {
-                manifest.Dependencies.Add(new VersionedDependency(manifest, depend));
-            }
+            manifest.Dependencies.Add(new VersionedDependency(manifest, depend));
         }
 
         // implicit dependencies from user data
@@ -265,7 +256,7 @@ public class Manifest
             try
             {
                 var pattern = @"[^0-9\.]";
-                return new Version(Regex.Replace(version, pattern, ""));
+                return new Version(Regex.Replace(version, pattern, "", RegexOptions.None, TimeSpan.FromSeconds(1)));
             }
             catch (Exception e)
             {

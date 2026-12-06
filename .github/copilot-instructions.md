@@ -1,54 +1,58 @@
-# GitHub Copilot Instructions for Mod Manager (Continued) Mod Project
-
-Welcome to the Mod Manager (Continued) mod project! This file provides guidance on the mod's structure, development, and how to effectively use GitHub Copilot to enhance your contributions.
+# GitHub Copilot Instructions for Mod Manager (Continued) Mod
 
 ## Mod Overview and Purpose
 
-**Mod Name:** Mod Manager (Continued)  
-**Author:** Update of Fluffy's mod  
-**PackageId:** Mlie.ModManager
-
-The Mod Manager (Continued) is a comprehensive tool designed to improve the way you handle mods in RimWorld, offering a more intuitive and feature-rich mod management experience. It aims to streamline the process of organizing, backing up, and manipulating mods, both from Steam and local copies.
+Mod Manager (Continued) is a mod for RimWorld that aims to provide a cleaner and better mod management screen. It allows users to manage their mods more efficiently by providing separate lists for available and active mods, the ability to create and delete local copies of Steam mods, and the ability to create and load mod list backups. The mod also includes features such as a dialog to set a custom changenote when publishing an update, selectable background color, and undo/redo buttons.
 
 ## Key Features and Systems
 
-- **Enhanced Mod Management Screen:** Provides distinct lists for available and active mods with drag-and-drop functionality and search filtering.
-- **Mod Copy Creation:** Easily create local backups of Steam mods to ensure game stability during updates.
-- **Mod List Backups:** Save and load mod lists, aiding in quick restoration of your preferred setups.
-- **Steam Subscription Management:** Subscribe to missing workshop mods directly from the mod manager interface.
-- **Mod and Mod List Coloring:** Customize mod visibility with individual and list-wide color settings.
-- **Keyboard Navigation:** Enhanced keyboard controls for efficient mod browsing and management.
-- **Mod Promotions:** Discover other mods by favorite authors effortlessly.
+### Mod Management
+- **Separate Lists for Available and Active Mods:** Users can easily see which mods are available to install and which are currently active.
+- **Local Copies of Steam Mods:** Users can create a local copy of any Steam mod to ensure that updates to the Steam version won't break their game in progress.
+- **Mod List Backups:** Users can create and load mod lists, making it easier to switch between different configurations.
+- **Mass Subscribe to Steam Mods:** Users can quickly install missing mods from their mod lists.
+- **Search Filtering:** Users can filter mods by name, description, or other attributes.
+- **Drag and Drop Activation and Reordering:** Users can easily activate or deactivate mods and change their load order.
+- **Keyboard Navigation:** Users can navigate through the mod lists using keyboard shortcuts.
+- **Mod and Mod List Colouring:** Users can assign colors to individual mods or mod lists for better organization.
+- **Mod Promotions:** When a Steam Workshop mod is selected, the mod manager will automatically look for other mods by the same author and show promotions for any mods the user doesn't already have.
+
+### Mod Author Features
+- **Manifest.xml File:** Modders can create a Manifest.xml file to enable features such as version checking, dependency checking, incompatibility checking, and load order hints.
+
+### Publishing Features
+- **Skip Countdown when Publishing:** Users can skip the countdown when publishing their mods.
+- **Mods Can Be Tagged as Translations:** When publishing, users can tag their mods as translations.
+- **Translation Checkbox Pre-Filled:** Mods already tagged as translations will have the translation-checkbox pre-filled.
+- **Custom Changenote Dialog:** Users can set a custom changenote when publishing an update of a mod.
+- **Selectable Background Color:** Users can select a background color for their mod.
+- **Undo/Redo Buttons:** Users can undo or redo their changes when publishing their mods.
 
 ## Coding Patterns and Conventions
 
-- **C# File Organization:** The mod organizes its features into logical components with utility classes like `Direction`, `Extensions`, and specialized controls like `FloatMenuOption_Aligned`. Familiarize yourself with these utilities for consistent development.
-- **Naming Conventions:** Stick to PascalCase for type and method names while using camelCase for local variables.
-- **Documentation:** Annotate methods and classes inline with XML documentation comments for clarity and maintainability.
+- **Code Structure:** The mod is organized into multiple folders, each containing related functionality. For example, the `ColourPicker` folder contains code for the color picker dialog, while the `FluffyUI` folder contains UI-related code.
+- **Naming Conventions:** Variables, methods, and classes are named using camelCase. For example, `Dialog_ColourPicker`, `DoWindowContents`, and `DrawAlphaPicker`.
+- **Comments:** The code is well-documented with comments explaining the purpose and functionality of each method and class.
+- **Error Handling:** The mod includes error handling to ensure that any issues are logged and reported to the user.
 
 ## XML Integration
 
-- **Manifest.xml:** Utilization of a Manifest file enables version, dependency, and incompatibility checks, enhancing the mod's functionality beyond what is available in vanilla.
-- **About.xml and other XML files:** Ensure correct references and dependencies are maintained. The `About.xml` file currently depends on `brrainz.harmony`.
+- **Manifest.xml:** The mod uses a Manifest.xml file to store information about the mod, such as its version, dependencies, and load order hints. The file is located in the `Source` folder of the mod.
+- **About.xml:** The mod uses an About.xml file to provide information about the mod, such as its name, author, and dependencies. The file is located in the `Source` folder of the mod.
+- **News Files:** The mod uses XML files to store news and update information. These files are located in the `Source/News` folder of the mod.
 
 ## Harmony Patching
 
-- **Harmony Usage:** This mod utilizes Harmony (brrainz.harmony) for patching RimWorld's code. Make sure to follow Harmony's guidelines for safe and efficient patching. Study existing patches and structure new patches accordingly to avoid conflicts.
+- **Harmony:** The mod uses Harmony, a popular modding framework for RimWorld, to patch vanilla game code and add new functionality.
+- **Patching Process:** The mod includes a Harmony patching process in the `Source` folder of the mod. The patching process is responsible for applying the necessary patches to the vanilla game code.
 
 ## Suggestions for Copilot
 
-To make the most of GitHub Copilot in this mod project:
+1. **C# Coding:** Use Copilot to generate C# code for new features or to help with refactoring existing code. Copilot can be used to generate methods, classes, and other code structures.
+2. **XML Integration:** Use Copilot to generate XML code for new features or to help with editing existing XML files. Copilot can be used to generate XML tags, attributes, and other code structures.
+3. **Harmony Patching:** Use Copilot to generate Harmony patches for new features or to help with refactoring existing patches. Copilot can be used to generate patch methods, patch targets, and other code structures.
 
-1. **Utilize Boilerplate Generation:** Use Copilot to quickly generate boilerplate code for new C# classes and methods.
-2. **Leverage Documentation Assistance:** Let Copilot assist in writing XML documentation for your new methods and classes.
-3. **Predictive Code Completion:** Use Copilot’s predictive capabilities to speed up writing repetitive tasks like property definitions or default constructors.
-4. **Code Cleanup and Refactoring:** Rely on Copilot suggestions to refactor and enhance readability of complex logic.
-5. **XML File Completion:** When adding new entries or dependencies in XML files, use Copilot to ensure syntax consistency and completeness.
-
-Feel free to enhance this guide as the mod evolves to keep it up-to-date with the latest development practices and project changes. Happy modding!
-
-
-This `.github/copilot-instructions.md` file provides a comprehensive overview of the mod project, while also outlining coding practices, XML integration, and specific guidance on using GitHub Copilot effectively within the modding workflow.
+By following these guidelines, you can help ensure that your mod is well-organized, well-documented, and easy to maintain.
 
 ## Project Solution Guidelines
 - Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
@@ -59,7 +63,17 @@ This `.github/copilot-instructions.md` file provides a comprehensive overview of
 - For any new documentation, update this copilot-instructions.md file rather than creating separate documentation files.
 
 
+## Temporary files
+
+- Do not create temporary files, build output, test artifacts, or Copilot session
+  folders inside the mod root.
+- Store temporary artifacts under `%USERPROFILE%\CopilotTemp\[modname]`.
+- Direct build and test output there as well, without changing project settings.
+- Clean up task-specific temporary artifacts when finished.
+
 ## Hard rules (must follow)
 - Do NOT run commands that modify the repo (no git commit, git apply, dotnet format) unless explicitly asked.
 - Prefer minimal reads: read only the smallest code region needed (around the suspicious lines).
+- When mentioning SonarQube issues, automatically use the SonarQube MCP service to fetch and address issues instead of making inferred fixes without querying SonarQube first.
+- When mentioning the rimworld log, automatically use the Rimworld MCP service to fetch the log.
 

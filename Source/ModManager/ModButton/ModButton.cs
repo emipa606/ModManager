@@ -140,7 +140,11 @@ public abstract class ModButton
         }
 
         var worst = Requirements.MaxBy(d => d.Severity);
-        GUI.color = worst.Color;
+        if (worst != null)
+        {
+            GUI.color = worst.Color;
+        }
+
         GUI.DrawTexture(canvas, Resources.Warning);
         GUI.color = Color.white;
         TooltipHandler.TipRegion(canvas, RelevantIssuesString);
@@ -177,7 +181,7 @@ public abstract class ModButton
             Widgets.Label(labelRect, issue.Tooltip);
             if (issue.Resolvers.Any())
             {
-                Utilities.ActionButton(issueRect, () => issue.OnClicked(null)); // todo: reference to window? Why?
+                Utilities.ActionButton(issueRect, () => issue.OnClicked(null));
             }
 
             issueRect.y += LineHeight;

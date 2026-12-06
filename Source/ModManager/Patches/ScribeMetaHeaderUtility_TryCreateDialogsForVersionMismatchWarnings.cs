@@ -8,7 +8,7 @@ using Verse;
 namespace ModManager;
 
 //    [HarmonyPatch(typeof( ScribeMetaHeaderUtility ), nameof( ScribeMetaHeaderUtility.TryCreateDialogsForVersionMismatchWarnings ) )]
-public class ScribeMetaHeaderUtility_TryCreateDialogsForVersionMismatchWarnings
+public static class ScribeMetaHeaderUtility_TryCreateDialogsForVersionMismatchWarnings
 {
     public static bool Prefix(Action confirmedAction, ScribeMetaHeaderUtility.ScribeHeaderMode ___lastMode)
     {
@@ -58,12 +58,7 @@ public class ScribeMetaHeaderUtility_TryCreateDialogsForVersionMismatchWarnings
         if (modMismatch)
         {
             dialog.buttonCText = "ChangeLoadedMods".Translate();
-            dialog.buttonCAction = delegate
-            {
-                // TODO: load mods from save game, mod manager style.
-                // Probably want to open the mod menu?
-                // ModsConfig.RestartFromChangedMods();
-            };
+            dialog.buttonCAction = delegate { };
         }
 
         Find.WindowStack.Add(dialog);

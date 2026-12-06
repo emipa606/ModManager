@@ -8,7 +8,7 @@ using Verse;
 namespace ModManager;
 
 [StaticConstructorOnStartup]
-public class Resources
+public static class Resources
 {
     public static readonly Color SlightlyDarkBackground;
 

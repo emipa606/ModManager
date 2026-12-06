@@ -7,12 +7,10 @@ using Verse.Steam;
 namespace ModManager;
 
 [HarmonyPatch(typeof(WorkshopItems), "Notify_Subscribed")]
-public class WorkshopItems_Notify_Subscribed
+public static class WorkshopItems_Notify_Subscribed
 {
     public static bool Prefix(PublishedFileId_t pfid)
     {
-        Debug.Log("Notify_Subscribed");
-
         // check if item was already present.
         var item = WorkshopItem.MakeFrom(pfid);
 

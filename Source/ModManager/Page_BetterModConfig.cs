@@ -150,10 +150,6 @@ public class Page_BetterModConfig : Page_ModsConfig
     {
         base.ExtraOnGUI();
         DraggingManager.OnGUI();
-
-#if DEBUG
-            DebugOnGUI();
-#endif
     }
 
     private static void DebugOnGUI()
@@ -322,12 +318,15 @@ public class Page_BetterModConfig : Page_ModsConfig
             }
 
             var worstIssue = relevantIssues.MaxBy(i => i.Severity);
-            var color = worstIssue.Color;
-
-            if (Widgets.ButtonImage(iconRect, worstIssue.StatusIcon, color))
+            if (worstIssue != null)
             {
-                _issueIndex = Utilities.Modulo(_issueIndex, groupedIssues.Count());
-                Selected = ModButton_Installed.For(groupedIssues.ElementAt(_issueIndex++).Key.Mod);
+                var color = worstIssue.Color;
+
+                if (Widgets.ButtonImage(iconRect, worstIssue.StatusIcon, color))
+                {
+                    _issueIndex = Utilities.Modulo(_issueIndex, groupedIssues.Count());
+                    Selected = ModButton_Installed.For(groupedIssues.ElementAt(_issueIndex++).Key.Mod);
+                }
             }
 
             iconRect.x += IconSize + SmallMargin;
@@ -496,7 +495,7 @@ public class Page_BetterModConfig : Page_ModsConfig
         }
 
         // only use our custom logic if we are the top window
-        if (Find.WindowStack.Windows.Last() != this)
+        if (Find.WindowStack.Windows[^1] != this)
         {
             return;
         }
@@ -584,7 +583,7 @@ public class Page_BetterModConfig : Page_ModsConfig
                     if (GetFilteredAvailableButtons().Any())
                     {
                         var index = Math.Min(_focusElement, GetFilteredAvailableButtons().Count - 1);
-                        Selected = GetFilteredAvailableButtons().ElementAt(index);
+                        Selected = GetFilteredAvailableButtons()[index];
                     }
                     else
                     {
@@ -670,7 +669,7 @@ public class Page_BetterModConfig : Page_ModsConfig
                 if (GetFilteredActiveButtons().Any())
                 {
                     var index = Math.Min(_focusElement, GetFilteredActiveButtons().Count - 1);
-                    Selected = GetFilteredActiveButtons().ElementAt(index);
+                    Selected = GetFilteredActiveButtons()[index];
                 }
                 else
                 {
@@ -705,7 +704,7 @@ public class Page_BetterModConfig : Page_ModsConfig
 
         // is only called from active.
         ModButtonManager.Insert(Selected,
-            ModButtonManager.ActiveButtons.IndexOf(GetFilteredActiveButtons().ElementAt(_focusElement - 1)));
+            ModButtonManager.ActiveButtons.IndexOf(GetFilteredActiveButtons()[_focusElement - 1]));
         Selected = Selected; // sets _focusElement, plays sound.
     }
 
@@ -734,7 +733,7 @@ public class Page_BetterModConfig : Page_ModsConfig
 
         // is only called from active.
         ModButtonManager.Insert(Selected,
-            ModButtonManager.ActiveButtons.IndexOf(GetFilteredActiveButtons().ElementAt(_focusElement + 1)) + 1);
+            ModButtonManager.ActiveButtons.IndexOf(GetFilteredActiveButtons()[_focusElement + 1]) + 1);
         Selected = Selected; // sets _focusElement, plays sound.
     }
 

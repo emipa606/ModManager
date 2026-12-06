@@ -5,7 +5,7 @@ using Verse;
 namespace ModManager;
 
 [HarmonyPatch(typeof(ModMetaData), nameof(ModMetaData.SamePackageId))]
-public class ModMetaData_SamePackageId
+public static class ModMetaData_SamePackageId
 {
     public static bool Prefix(ModMetaData __instance, ref bool __result, string ___packageIdLowerCase,
         bool ignorePostfix, string otherPackageId)

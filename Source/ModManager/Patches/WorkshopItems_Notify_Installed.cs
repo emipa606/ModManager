@@ -7,12 +7,10 @@ using Verse.Steam;
 namespace ModManager;
 
 [HarmonyPatch(typeof(WorkshopItems), "Notify_Installed")]
-public class WorkshopItems_Notify_Installed
+public static class WorkshopItems_Notify_Installed
 {
     public static bool Prefix(PublishedFileId_t pfid)
     {
-        Debug.Log("Notify_Installed");
-
         // register item in WorkshopItems
         var item = WorkshopItem.MakeFrom(pfid);
         Private_Fields.workshopitems.Add(item);

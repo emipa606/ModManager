@@ -98,7 +98,7 @@ public class UserData
         Scribe.saver.FinalizeSaving();
     }
 
-    private T Read<T>(string path) where T : IUserData
+    private static T Read<T>(string path) where T : IUserData
     {
         Scribe.loader.InitLoading(path);
         Scribe.loader.EnterNode("UserData");

@@ -297,8 +297,6 @@ public static class ModButtonManager
         Page_BetterModConfig.Instance.Selected = installed;
         TryRemove(downloading);
         TryRemove(missing);
-
-        // Page_BetterModConfig.Instance.Notify_ModsListChanged();
     }
 
     private static void Notify_RecacheIssuesList()

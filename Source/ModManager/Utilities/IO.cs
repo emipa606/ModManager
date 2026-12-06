@@ -20,7 +20,8 @@ public static class IO
     private const string LocalCopyPostfix = "_copy";
 
     private static readonly Regex _postfixRegex =
-        new($@"(?:{ModMetaData.SteamModPostfix}|{LocalCopyPostfix}(?:_\d+)?)$");
+        new($@"(?:{ModMetaData.SteamModPostfix}|{LocalCopyPostfix}(?:_\d+)?)$", RegexOptions.None,
+            TimeSpan.FromSeconds(1));
 
     private static readonly List<Pair<ModButton_Installed, ModMetaData>> _batchCreatedCopies =
         [];
@@ -29,11 +30,11 @@ public static class IO
 
 
     private static readonly char[] invalidChars =
-        Path.GetInvalidPathChars().Concat(Path.GetInvalidFileNameChars()).ToArray();
+        [.. Path.GetInvalidPathChars(), .. Path.GetInvalidFileNameChars()];
 
     private static readonly Regex invalidFileNameCharsRegex =
         new($"[{Regex.Escape(new string(invalidChars))}]",
-            RegexOptions.Compiled & RegexOptions.CultureInvariant);
+            RegexOptions.Compiled & RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
 
     private static readonly string[] reservedWords =
     [
@@ -196,14 +197,14 @@ public static class IO
             .OrderBy(p => p.FullName);
 
         using var md5 = MD5.Create();
-        foreach (var file in files)
+        foreach (var file in files.Select(f => f.FullName))
         {
             // hash path
-            var pathBytes = Encoding.UTF8.GetBytes(file.FullName[folder.FullName.Length..]);
+            var pathBytes = Encoding.UTF8.GetBytes(file[folder.FullName.Length..]);
             md5.TransformBlock(pathBytes, 0, pathBytes.Length, pathBytes, 0);
 
             // hash contents
-            var contentBytes = File.ReadAllBytes(file.FullName);
+            var contentBytes = File.ReadAllBytes(file);
 
             md5.TransformBlock(contentBytes, 0, contentBytes.Length, contentBytes, 0);
         }
@@ -211,7 +212,11 @@ public static class IO
         //Handles empty filePaths case
         md5.TransformFinalBlock([], 0, 0);
 
-        hash = BitConverter.ToString(md5.Hash).Replace("-", "").ToLower();
+        if (md5.Hash != null)
+        {
+            hash = BitConverter.ToString(md5.Hash).Replace("-", "").ToLower();
+        }
+
         _hashCache.Add(folder.FullName, hash);
         return hash;
     }
@@ -305,12 +310,13 @@ public static class IO
             .Select(reservedWord => $@"^{reservedWord}\.")
             .Aggregate(fileSystemSanitized,
                 (current, reservedWordPattern) =>
-                    Regex.Replace(current, reservedWordPattern, "_", RegexOptions.IgnoreCase));
+                    Regex.Replace(current, reservedWordPattern, "_", RegexOptions.IgnoreCase, TimeSpan.FromSeconds(1)));
     }
 
     private static Regex SettingsMask(string identifier)
     {
-        return new Regex($@"Mod_{GenText.SanitizeFilename(identifier)}_(.*)\.xml");
+        return new Regex($@"Mod_{GenText.SanitizeFilename(identifier)}_(.*)\.xml", RegexOptions.None,
+            TimeSpan.FromSeconds(1));
     }
 
     private static void SetUniquePackageId(ModMetaData mod)

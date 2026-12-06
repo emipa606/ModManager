@@ -11,7 +11,7 @@ using Verse;
 
 namespace ModManager;
 
-public class ModListManager
+public static class ModListManager
 {
     public const string RootElement = "ModList";
 

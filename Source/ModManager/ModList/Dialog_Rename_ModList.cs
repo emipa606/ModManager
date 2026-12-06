@@ -1,4 +1,5 @@
 using System.IO;
+using System.Linq;
 using Verse;
 
 namespace ModManager;
@@ -24,12 +25,9 @@ public class Dialog_Rename_ModList : Dialog_Rename<ModList>
 
         // check invalid characters
         var invalidChars = Path.GetInvalidFileNameChars();
-        foreach (var invalidChar in invalidChars)
+        if (invalidChars.Any(name.Contains))
         {
-            if (name.Contains(invalidChar))
-            {
-                return I18n.InvalidName(name, new string(invalidChars));
-            }
+            return I18n.InvalidName(name, new string(invalidChars));
         }
 
         return true;

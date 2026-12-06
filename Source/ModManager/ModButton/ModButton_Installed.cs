@@ -329,21 +329,16 @@ public sealed class ModButton_Installed : ModButton
             IconSize,
             IconSize);
 
-        if (ModListManager.ListsFor(this).Count < ModListManager.ModLists.Count)
+        if (ModListManager.ListsFor(this).Count < ModListManager.ModLists.Count &&
+            ButtonIcon(ref iconRect, File, I18n.AddToModList, Status_Plus))
         {
-            if (ButtonIcon(ref iconRect, File, I18n.AddToModList, Status_Plus))
-            {
-                ModListManager.DoAddToModListFloatMenu(this);
-            }
+            ModListManager.DoAddToModListFloatMenu(this);
         }
 
-        if (ModListManager.ListsFor(this).Any())
+        if (ModListManager.ListsFor(this).Any() && ButtonIcon(ref iconRect, File, I18n.RemoveFromModList, Status_Cross,
+                mouseOverColor: Color.red))
         {
-            if (ButtonIcon(ref iconRect, File, I18n.RemoveFromModList, Status_Cross,
-                    mouseOverColor: Color.red))
-            {
-                ModListManager.DoRemoveFromModListFloatMenu(this);
-            }
+            ModListManager.DoRemoveFromModListFloatMenu(this);
         }
 
         if (Selected.Source == ContentSource.SteamWorkshop)
@@ -360,22 +355,18 @@ public sealed class ModButton_Installed : ModButton
             }
         }
 
-        if (Selected.Source == ContentSource.ModsFolder && !Selected.IsCoreMod)
+        if (Selected.Source == ContentSource.ModsFolder && !Selected.IsCoreMod && ButtonIcon(ref iconRect, Folder,
+                I18n.DeleteLocalCopy(Selected.Name),
+                Status_Cross, Direction8Way.NorthEast, Color.red))
         {
-            if (ButtonIcon(ref iconRect, Folder, I18n.DeleteLocalCopy(Selected.Name),
-                    Status_Cross, Direction8Way.NorthEast, Color.red))
-            {
-                IO.DeleteLocal(Selected);
-            }
+            IO.DeleteLocal(Selected);
         }
 
-        if (Prefs.DevMode && SteamManager.Initialized && Selected.CanToUploadToWorkshop())
+        if (Prefs.DevMode && SteamManager.Initialized && Selected.CanToUploadToWorkshop() && ButtonIcon(ref iconRect,
+                Steam, Verse.Steam.Workshop.UploadButtonLabel(Selected.GetPublishedFileId()),
+                Status_Up, Direction8Way.NorthWest))
         {
-            if (ButtonIcon(ref iconRect, Steam, Verse.Steam.Workshop.UploadButtonLabel(Selected.GetPublishedFileId()),
-                    Status_Up, Direction8Way.NorthWest))
-            {
-                Workshop.Upload(Selected);
-            }
+            Workshop.Upload(Selected);
         }
 
         if (ButtonIcon(ref iconRect, Palette, I18n.ChangeColour))

@@ -1,19 +1,20 @@
 // VersionedDependency.cs
 // Copyright Karel Kroeze, 2020-2020
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Xml;
-using SemanticVersioning;
 using UnityEngine;
 using Verse;
+using Range = SemanticVersioning.Range;
 
 namespace ModManager;
 
 public class VersionedDependency : Dependency
 {
-    private static readonly Regex SteamIdRegex = new(@"(\d*)$");
+    private static readonly Regex SteamIdRegex = new(@"(\d*)$", RegexOptions.None, TimeSpan.FromSeconds(1));
     protected bool versioned;
 
     public VersionedDependency() : base(null, string.Empty)
@@ -104,7 +105,7 @@ public class VersionedDependency : Dependency
             else
             {
                 options.Add(new FloatMenuOption(I18n.SearchForum(displayName ?? packageId),
-                    () => SteamUtility.OpenUrl("http://rimworldgame.com/getmods")));
+                    () => SteamUtility.OpenUrl("https://rimworldgame.com/getmods")));
                 options.Add(new FloatMenuOption(I18n.SearchSteamWorkshop(displayName ?? packageId),
                     () => SteamUtility.OpenUrl(
                         $"https://steamcommunity.com/workshop/browse/?appid=294100&searchtext={displayName ?? packageId}")));

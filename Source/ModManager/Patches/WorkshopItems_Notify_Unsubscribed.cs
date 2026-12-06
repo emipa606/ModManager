@@ -7,12 +7,10 @@ using Verse.Steam;
 namespace ModManager;
 
 [HarmonyPatch(typeof(WorkshopItems), "Notify_Unsubscribed")]
-public class WorkshopItems_Notify_Unsubscribed
+public static class WorkshopItems_Notify_Unsubscribed
 {
     public static bool Prefix(PublishedFileId_t pfid)
     {
-        Debug.Log("Notify_Unsubscribed");
-
         // deregister item in WorkshopItems
         var item = Private_Fields.workshopitems.FirstOrDefault(i => i.PublishedFileId == pfid);
         Private_Fields.workshopitems.TryRemove(item);

@@ -13,15 +13,15 @@ using static ModManager.Constants;
 
 namespace ModManager;
 
-public class Utilities
+public static class Utilities
 {
-    private static readonly Regex authorTag = new(@"^\[[A-Z]{1,3}\]", RegexOptions.IgnoreCase);
+    private static readonly Regex authorTag = new(@"^\[[A-Z]{1,3}\]", RegexOptions.IgnoreCase, TimeSpan.FromSeconds(1));
 
     private static readonly Regex
-        versionTag = new(@"(\[|\()(\d\.\d+|[A-B]\d{2})(\]|\))", RegexOptions.IgnoreCase);
+        versionTag = new(@"(\[|\()(\d\.\d+|[A-B]\d{2})(\]|\))", RegexOptions.IgnoreCase, TimeSpan.FromSeconds(1));
 
     private static readonly Regex versionString =
-        new(@"(\[|\()?v?\d+(\.\d+)+|[A-B]\d{2}(\]|\))?", RegexOptions.IgnoreCase);
+        new(@"(\[|\()?v?\d+(\.\d+)+|[A-B]\d{2}(\]|\))?", RegexOptions.IgnoreCase, TimeSpan.FromSeconds(1));
 
     public static List<FloatMenuOption> NewOptionsList => [];
 
@@ -71,17 +71,6 @@ public class Utilities
             case Direction8Way.NorthEast:
                 rect.x = canvas.xMin + (canvas.width / 2f);
                 rect.y = canvas.yMin;
-                break;
-            case Direction8Way.North:
-            case Direction8Way.East:
-            case Direction8Way.SouthEast:
-            case Direction8Way.South:
-            case Direction8Way.SouthWest:
-            case Direction8Way.West:
-            case Direction8Way.Invalid:
-                break;
-            default:
-                Debug.Log($"invalid addon icon location: {loc}");
                 break;
         }
 

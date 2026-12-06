@@ -3,7 +3,8 @@
 
 using System;
 using System.Collections.Generic;
-using System.Net;
+using System.Net.Http;
+using System.Threading.Tasks;
 using UnityEngine;
 using Verse;
 using Version = System.Version;
@@ -13,6 +14,7 @@ namespace ModManager;
 public class VersionCheck : Dependency
 {
     private static readonly int TICKS_PER_FRAME = 10;
+    private static readonly HttpClient httpClient = new();
     private bool completed;
     private bool downloading;
     private Exception exception;
@@ -22,7 +24,7 @@ public class VersionCheck : Dependency
     public VersionCheck(Manifest parent) : base(parent, parent.Mod.PackageId)
     {
         // start crunching those downloads
-        FetchManifest(parent.manifestUri);
+        _ = FetchManifest(parent.manifestUri);
     }
 
     public override int Severity
@@ -133,21 +135,20 @@ public class VersionCheck : Dependency
 
     public override string RequirementTypeLabel => "VersionCheck".Translate();
 
-    private async void FetchManifest(string manifestUri)
+    private async Task FetchManifest(string manifestUri)
     {
-        var client = new WebClient();
+        downloading = true;
         try
         {
-            downloading = true;
-            var raw = await client.DownloadStringTaskAsync(manifestUri);
+            var raw = await httpClient.GetStringAsync(manifestUri);
             onlineManifest = DirectXmlLoader.ItemFromXmlString<Manifest>(raw, manifestUri);
         }
-        catch (WebException ex)
+        catch (HttpRequestException ex)
         {
             exception = ex;
             if (Prefs.DevMode)
             {
-                Log.Warning($"Failed to fetch {manifestUri} ({ex.Status}:\n{ex.Message}");
+                Log.Warning($"Failed to fetch {manifestUri} ({ex.StatusCode}:\n{ex.Message}");
             }
         }
         catch (Exception ex)
@@ -159,7 +160,6 @@ public class VersionCheck : Dependency
         {
             downloading = false;
             completed = true;
-            client.Dispose();
         }
     }
 
