@@ -410,6 +410,7 @@ public class Page_BetterModConfig : Page_ModsConfig
     {
         RecordModListState();
         ModButtonManager.Reset();
+        ModButtonManager.Sort();
     }
 
     private void DoModListFloatMenu()

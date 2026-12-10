@@ -333,65 +333,57 @@ public static class ModButtonManager
          *      add n to head of L
          */
 
-        var graph = new Dictionary<ModButton, HashSet<ModButton>>();
-        var done = new HashSet<ModButton>();
+        var graph = new SortGraph<ModButton>();
+        var done = new List<ModButton>();
+        var completed = new HashSet<ModButton>();
         var progress = new HashSet<ModButton>();
 
-        // create a directed acyclic graph.
         foreach (var activeButton in ActiveButtons)
         {
-            if (!graph.ContainsKey(activeButton))
-            {
-                graph[activeButton] = [];
-            }
+            graph.AddNode(activeButton);
+        }
 
-            if (activeButton is not ModButton_Installed installedActiveButton)
-            {
-                continue;
-            }
-
-            foreach (var target in installedActiveButton.Manifest.LoadBefore
-                         .Select(d => d.Target)
+        // Add mandatory edges first so conflicting ordinary rules cannot override them.
+        foreach (var installed in ActiveButtons.OfType<ModButton_Installed>())
+        {
+            foreach (var target in installed.Manifest.ForceLoadBefore.Select(d => d.Target)
                          .Where(t => t is { Active: true }))
             {
-                var targetButton = ModButton_Installed.For(target);
-                if (!graph.ContainsKey(targetButton))
-                {
-                    graph[targetButton] = [];
-                }
-
-                graph[targetButton].Add(activeButton);
+                graph.AddEdge(ModButton_Installed.For(target), installed, true);
             }
 
-            foreach (var target in installedActiveButton.Manifest.LoadAfter
-                         .Select(d => d.Target)
+            foreach (var target in installed.Manifest.ForceLoadAfter.Select(d => d.Target)
                          .Where(t => t is { Active: true }))
             {
-                var targetButton = ModButton_Installed.For(target);
-                graph[activeButton].Add(targetButton);
-                if (!graph.ContainsKey(targetButton))
-                {
-                    graph[targetButton] = [];
-                }
+                graph.AddEdge(installed, ModButton_Installed.For(target), true);
+            }
+        }
+
+        foreach (var installed in ActiveButtons.OfType<ModButton_Installed>())
+        {
+            foreach (var target in installed.Manifest.LoadBefore.Select(d => d.Target)
+                         .Where(t => t is { Active: true }))
+            {
+                graph.AddEdge(ModButton_Installed.For(target), installed, false);
             }
 
-            foreach (var target in installedActiveButton.Manifest.Dependencies
-                         .Select(d => d.Target)
+            foreach (var target in installed.Manifest.LoadAfter.Select(d => d.Target)
+                         .Where(t => t is { Active: true }))
+            {
+                graph.AddEdge(installed, ModButton_Installed.For(target), false);
+            }
+
+            foreach (var target in installed.Manifest.Dependencies.Select(d => d.Target)
                          .Where(t => t is not null))
             {
-                var targetButton = ModButton_Installed.For(target);
-                graph[activeButton].Add(targetButton);
-                if (!graph.ContainsKey(targetButton))
-                {
-                    graph[targetButton] = [];
-                }
+                graph.AddEdge(installed, ModButton_Installed.For(target), false);
             }
         }
 
         // do that sort
         foreach (var activeButton in ActiveButtons)
         {
-            var success = Sort_Visit(activeButton, graph, ref done, ref progress);
+            var success = Sort_Visit(activeButton, graph.Edges, done, completed, progress);
             if (success)
             {
                 continue;
@@ -424,11 +416,10 @@ public static class ModButtonManager
         Notify_ModListChanged();
     }
 
-    private static FailReason Sort_Visit(ModButton node, Dictionary<ModButton, HashSet<ModButton>> graph, ref HashSet<
-            ModButton> done,
-        ref HashSet<ModButton> progress)
+    private static FailReason Sort_Visit(ModButton node, Dictionary<ModButton, HashSet<ModButton>> graph,
+        List<ModButton> done, HashSet<ModButton> completed, HashSet<ModButton> progress)
     {
-        if (done.Contains(node))
+        if (completed.Contains(node))
         {
             return true;
         }
@@ -440,7 +431,7 @@ public static class ModButtonManager
 
         foreach (var dep in graph[node])
         {
-            var success = Sort_Visit(dep, graph, ref done, ref progress);
+            var success = Sort_Visit(dep, graph, done, completed, progress);
             if (!success)
             {
                 return success.Reason ?? dep.Name;
@@ -449,6 +440,7 @@ public static class ModButtonManager
 
         progress.Remove(node);
         Debug.Log(node.Name);
+        completed.Add(node);
         done.Add(node);
         return true;
     }

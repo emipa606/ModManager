@@ -28,6 +28,8 @@ public class Manifest
     public readonly List<Dependency> LoadAfter = [];
 
     public readonly List<Dependency> LoadBefore = [];
+    public readonly List<Dependency> ForceLoadAfter = [];
+    public readonly List<Dependency> ForceLoadBefore = [];
 
     // dependencies and incompatibilities are still relevant in the manifest because versioning is not a thing in vanilla
     private readonly List<VersionedDependency> dependencies = [];
@@ -108,14 +110,26 @@ public class Manifest
 
     public ModButton_Installed Button => ModButton_Installed.For(Mod);
 
+    private IEnumerable<Dependency> AllDependencies => Dependencies
+        .Concat(Incompatibilities)
+        .Concat(LoadBefore)
+        .Concat(LoadAfter)
+        .Concat(ForceLoadBefore)
+        .Concat(ForceLoadAfter)
+        .Concat(versionCheck)
+        .Concat(sourceSync)
+        .Where(d => d != null);
+
     public IEnumerable<Dependency> Requirements
     {
         get
         {
             _requirements ??= Dependencies
                 .Concat(Incompatibilities)
-                .Concat(LoadBefore)
-                .Concat(LoadAfter)
+                .Concat(ForceLoadBefore)
+                .Concat(ForceLoadAfter)
+                .Concat(LoadBefore.Where(d => !ForceLoadBefore.Any(f => string.Equals(f.packageId, d.packageId, StringComparison.OrdinalIgnoreCase))))
+                .Concat(LoadAfter.Where(d => !ForceLoadAfter.Any(f => string.Equals(f.packageId, d.packageId, StringComparison.OrdinalIgnoreCase))))
                 .Concat(versionCheck)
                 .Concat(sourceSync)
                 .Where(d => d != null)
@@ -172,6 +186,16 @@ public class Manifest
         }
 
         // copy any information from vanilla metadata
+        foreach (var before in mod.ForceLoadBefore)
+        {
+            manifest.ForceLoadBefore.Add(new LoadOrder_Before(manifest, before));
+        }
+
+        foreach (var after in mod.ForceLoadAfter)
+        {
+            manifest.ForceLoadAfter.Add(new LoadOrder_After(manifest, after));
+        }
+
         foreach (var before in mod.LoadBefore.Where(before => !manifest.LoadBefore.Any(d => d.packageId == before)))
         {
             manifest.LoadBefore.Add(new LoadOrder_Before(manifest, before));
@@ -200,13 +224,7 @@ public class Manifest
             manifest.sourceSync = new SourceSync(manifest, mod.UserData().Source.PackageId);
         }
 
-        foreach (var dependency in manifest.Dependencies
-                     .Concat(manifest.Incompatibilities)
-                     .Concat(manifest.LoadBefore)
-                     .Concat(manifest.LoadAfter)
-                     .Concat(manifest.versionCheck)
-                     .Concat(manifest.sourceSync)
-                     .Where(d => d != null))
+        foreach (var dependency in manifest.AllDependencies)
         {
             dependency.parent = manifest;
             Debug.TraceDependencies(
@@ -221,12 +239,7 @@ public class Manifest
 
     public void Notify_Recache()
     {
-        if (_requirements.NullOrEmpty())
-        {
-            return;
-        }
-
-        foreach (var dependency in _requirements)
+        foreach (var dependency in AllDependencies)
         {
             dependency.Notify_Recache();
         }
@@ -234,10 +247,7 @@ public class Manifest
 
     public void Notify_ModAddedOrRemoved(ModMetaData mod)
     {
-        foreach (var dependency in _requirements)
-        {
-            dependency.Notify_Recache();
-        }
+        Notify_Recache();
     }
 
     private Version ParseVersion(string incomingVersion)

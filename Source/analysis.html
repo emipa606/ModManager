@@ -8,32 +8,44 @@
 </head>
 <body>
 <h1>Mod Manager (Continued) analysis</h1>
-<h1 id="recommendations">Recommendations</h1>
-<h2 id="priority-1">Priority 1</h2>
-<h3 id="issue-mod-manager-continued">Issue: Mod Manager (Continued)</h3>
-<p><strong>Title:</strong> Dragging mods gets stuck on the cursor
-<strong>Implementation Idea:</strong> Investigate the drag and drop logic in the mod manager to ensure that the mouse events are being released correctly. Check for any potential deadlocks or infinite loops in the event handling code.
-<strong>Confidence:</strong> Medium
-<strong>Source:</strong> Trello card <a href="https://trello.com/c/Ge8c28Lw">Trello Card</a></p>
+<h2 id="recommendations">Recommendations</h2>
+<h3 id="fix-incorrect-dlc-load-order-when-using-mod-manager">1. <strong>Fix incorrect DLC load order when using Mod Manager</strong></h3>
+<ul>
+<li><strong>Priority:</strong> High</li>
+<li><strong>Title:</strong> ModManager - Mod Manager empty modlist button, makes the load order for Rimworld DLCs Wrong</li>
+<li><strong>Implementation Idea:</strong> Ensure that the DLC load order is correctly maintained when the empty mod list feature is used. This might involve checking the current DLC load order before resetting the mod list and then restoring it afterward. Alternatively, modify the logic that resets the mod list to respect the DLC dependencies.</li>
+<li><strong>Confidence:</strong> Medium</li>
+<li><strong>Source:</strong> Trello card <a href="https://trello.com/c/yoAJzwVh">Trello Card</a></li>
+</ul>
 <h2 id="semantic-summary-suggestions-no-trello-cards">Semantic-summary suggestions (no Trello cards)</h2>
-<h3 id="suggestion-1-improve-ui-responsiveness">Suggestion 1: Improve UI responsiveness</h3>
-<p><strong>Implementation Idea:</strong> Review the UI rendering logic to ensure that it is not blocking the main thread, which could cause the UI to become unresponsive during heavy operations. Consider offloading non-critical UI updates to a background thread.
-<strong>Confidence:</strong> Medium
-<strong>Source:</strong> Semantic summary (no Trello card)</p>
-<h3 id="suggestion-2-optimize-texture-loading">Suggestion 2: Optimize texture loading</h3>
-<p><strong>Implementation Idea:</strong> Investigate the <code>TextureChooser</code> class to ensure that textures are being loaded efficiently. Consider using texture atlases or caching mechanisms to reduce memory usage and improve loading times.
-<strong>Confidence:</strong> Medium
-<strong>Source:</strong> Semantic summary (no Trello card)</p>
-<h3 id="suggestion-3-enhance-color-picker-performance">Suggestion 3: Enhance color picker performance</h3>
-<p><strong>Implementation Idea:</strong> Review the <code>Dialog_ColourPicker</code> class to ensure that the color picker is not causing performance issues, especially during real-time updates. Consider optimizing the rendering of color pickers to reduce CPU usage.
-<strong>Confidence:</strong> Medium
-<strong>Source:</strong> Semantic summary (no Trello card)</p>
-<h1 id="deferred-work">Deferred Work</h1>
-<h3 id="issue-mod-manager-continued-1">Issue: Mod Manager (Continued)</h3>
-<p><strong>Title:</strong> Dragging mods gets stuck on the cursor
-<strong>Implementation Idea:</strong> Further investigate the drag and drop logic and consider refactoring the relevant code to improve its reliability and performance. This may involve rewriting parts of the event handling code.
-<strong>Confidence:</strong> High
-<strong>Source:</strong> Trello card <a href="https://trello.com/c/Ge8c28Lw">Trello Card</a></p>
+<h3 id="optimize-recent-colors-storage">1. <strong>Optimize recent colors storage</strong></h3>
+<ul>
+<li><strong>Priority:</strong> Low</li>
+<li><strong>Title:</strong> Optimize RecentColors storage for better performance</li>
+<li><strong>Implementation Idea:</strong> Consider using a more efficient data structure for storing recent colors, such as a <code>HashSet</code> or a <code>Queue</code>, to improve lookup and insertion times.</li>
+<li><strong>Confidence:</strong> Low</li>
+<li><strong>Supporting Code Context:</strong> The <code>RecentColours</code> class has methods like <code>Add</code>, <code>ExposeData</code>, <code>Read</code>, <code>Write</code>. Optimizing these operations could lead to better performance when managing recent colors.</li>
+<li><strong>Uncertainty:</strong> The current implementation details of these methods are not provided, so the exact changes needed are unclear.</li>
+</ul>
+<h3 id="improve-floatmenuoption_aligned-gui-handling">2. <strong>Improve FloatMenuOption_Aligned GUI handling</strong></h3>
+<ul>
+<li><strong>Priority:</strong> Low</li>
+<li><strong>Title:</strong> Enhance FloatMenuOption_Aligned for better GUI stability</li>
+<li><strong>Implementation Idea:</strong> Review the <code>DoGUI</code> method in <code>FloatMenuOption_Aligned</code> to ensure it handles edge cases and invalid states gracefully, preventing potential <code>InvalidOperationException</code> errors.</li>
+<li><strong>Confidence:</strong> Low</li>
+<li><strong>Supporting Code Context:</strong> The <code>FloatMenuOption_Aligned</code> class has a method <code>DoGUI</code> that might need more robust error handling.</li>
+<li><strong>Uncertainty:</strong> The specific conditions under which the <code>InvalidOperationException</code> occurs are not provided, so targeted improvements are speculative.</li>
+</ul>
+<h2 id="deferred-work">Deferred Work</h2>
+<h3 id="review-and-refactor-dialog_colourpicker-for-better-maintainability">1. <strong>Review and refactor Dialog_ColourPicker for better maintainability</strong></h3>
+<ul>
+<li><strong>Priority:</strong> Low</li>
+<li><strong>Title:</strong> Refactor Dialog_ColourPicker for better maintainability and performance</li>
+<li><strong>Implementation Idea:</strong> Review the <code>Dialog_ColourPicker</code> class to identify areas for refactoring, such as simplifying complex methods or improving the organization of UI elements. This could lead to better performance and easier maintenance.</li>
+<li><strong>Confidence:</strong> Low</li>
+<li><strong>Supporting Code Context:</strong> The <code>Dialog_ColourPicker</code> class has multiple methods and UI-related logic that might benefit from refactoring.</li>
+<li><strong>Uncertainty:</strong> The specific areas for refactoring are not clearly defined, so this task requires more detailed analysis.</li>
+</ul>
 
 </body>
 </html>

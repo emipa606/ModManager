@@ -1,5 +1,8 @@
 # Changelog for ModManager
 
+1.7.1 - Now handles forceLoadBefore and forceLoadAfter parameters correctly (used by dlcs)
+
+
 1.7.0 - Mod updated for 1.7 and passed autotests
 
 

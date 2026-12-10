@@ -13,6 +13,7 @@ Mod Manager (Continued) is a mod for RimWorld that aims to provide a cleaner and
 - **Mass Subscribe to Steam Mods:** Users can quickly install missing mods from their mod lists.
 - **Search Filtering:** Users can filter mods by name, description, or other attributes.
 - **Drag and Drop Activation and Reordering:** Users can easily activate or deactivate mods and change their load order.
+- **Sorting:** About.xml `forceLoadBefore` and `forceLoadAfter` rules take precedence over conflicting ordinary load-order rules. Contradictory mandatory rules are reported as a cycle. Resetting the mod list sorts the default mods.
 - **Keyboard Navigation:** Users can navigate through the mod lists using keyboard shortcuts.
 - **Mod and Mod List Colouring:** Users can assign colors to individual mods or mod lists for better organization.
 - **Mod Promotions:** When a Steam Workshop mod is selected, the mod manager will automatically look for other mods by the same author and show promotions for any mods the user doesn't already have.
