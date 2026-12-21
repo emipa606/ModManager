@@ -1,5 +1,9 @@
 # Changelog for ModManager
 
+1.7.2 - Restored supporting 1.6 assemblies, thanks iillyyaa1997 for the report
+Used DeepL to update translations for PortugueseBrazilian
+
+
 1.7.1 - Now handles forceLoadBefore and forceLoadAfter parameters correctly (used by dlcs)
 
 
